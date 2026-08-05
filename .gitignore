@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+.streamlit/
+
+# IDE & OS
+.vscode/
+.DS_Store
+
+# Python Cache & Bytecode
+*.pyc
+__pycache__/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Databases & Build Outputs
+*.db
+*.sqlite3
+dist/
+build/
+*.egg-info/
