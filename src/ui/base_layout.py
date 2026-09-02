@@ -3,19 +3,15 @@ import streamlit as st
 
 
 def style_background_home():
-
     st.markdown("""
         <style>
-
-                .stApp {
-                    background: #12181C!important;
-                }
-
-                .stApp div[data-testid="stColumn"]{
-                    background-color:#1C2428!important;
-                    padding:2.5rem !important;
-                    border-radius: 5rem !important;
-                    }
+            .stApp { background: radial-gradient(circle at 15% 8%, #283b41 0, #12181c 38%, #0d1113 100%) !important; }
+            .hero-panel { padding: 2rem 0 1.5rem; max-width: 780px; }
+            .eyebrow { color: #e1bd79; font: 600 .76rem 'Outfit', sans-serif; letter-spacing: .13em; text-transform: uppercase; }
+            .hero-copy { color: #b9c4c6; font: 400 1.12rem/1.7 'Outfit', sans-serif; max-width: 620px; margin: .8rem 0 1.4rem; }
+            .portal-card { background: rgba(28,36,40,.88); border: 1px solid rgba(212,180,131,.24); border-radius: 20px; padding: 1.7rem; min-height: 220px; box-shadow: 0 18px 45px rgba(0,0,0,.18); }
+            .portal-icon { font-size: 2rem; margin-bottom: .7rem; }
+            .portal-copy { color: #aeb9bc; font: 400 .96rem/1.55 'Outfit', sans-serif; min-height: 48px; }
         </style>  
 
                 """
@@ -27,9 +23,7 @@ def style_background_dashboard():
     st.markdown("""
         <style>
 
-                .stApp {
-                    background: #1C2428!important;
-                }
+                .stApp { background: #11181b!important; }
 
         </style>  
 
@@ -40,7 +34,6 @@ def style_background_dashboard():
     
 
 def style_base_layout():
-# asdasd
     st.markdown("""
         <style>
         @import url("https://fonts.googleapis.com/css2?family=Germania+One&display=swap");
@@ -54,61 +47,65 @@ def style_base_layout():
             }
                 
             .block-container {
-                padding-top:1.5rem !important;    
+                padding-top:1.5rem !important;
+                padding-bottom:3rem !important;
+                max-width: 1180px !important;
             }
 
             h1 {
                 font-family: 'Germania One', cursive !important;
                 font-size: 3.6rem !important;
-                line-height:1.1 1important;
-                margin-bottom:0rem !important;
+                line-height:1.08 !important;
+                margin-bottom:.35rem !important;
                 color: #EDEAE3 !important;
             }
                 
 
             h2 {
-                font-family: 'Germania One', cursive!important;
+                font-family: 'Outfit', sans-serif!important;
                 font-size: 2rem !important;
-                line-height:0.9 !important;
-                margin-bottom:0rem !important;
+                line-height:1.15 !important;
+                margin-bottom:.4rem !important;
                 color: #EDEAE3 !important;
             }
                 
-            h3, h4, p {
-                font-family: 'Germania One', cursive!important;    
+            h3, h4, p, label, [data-testid="stMarkdownContainer"] {
+                font-family: 'Outfit', sans-serif!important;
                 color: #EDEAE3 !important;
             }
                 
 
             button{
-                border-radius: 1.5rem !important;
                 background-color: #C9A464 !important;
                 color: #412402 !important;
-                padding: 10px 20px !important;
-                border-radius: 8px !important;
+                padding: 10px 18px !important;
+                border-radius: 10px !important;
+                border: 0 !important;
+                font-family: 'Outfit', sans-serif !important;
+                font-weight: 650 !important;
                 transition: transform 0.25s ease-in-out !important;
                 }
 
             button[kind="secondary"]{
-                border-radius: 1.5rem !important;
-                background-color: #C9A464 !important;
-                color: #412402 !important;
-                padding: 10px 20px !important;
-                border-radius: 8px !important;
-                transition: transform 0.25s ease-in-out !important;
+                background-color: #273338 !important;
+                color: #e7e9e3 !important;
+                border: 1px solid rgba(212,180,131,.30) !important;
                 }
 
             button[kind="tertiary"]{
-                border-radius: 1.5rem !important;
-                background-color: #C9A464 !important;
-                color: #412402 !important;
-                padding: 10px 20px !important;
-                border-radius: 8px !important;
-                transition: transform 0.25s ease-in-out !important;
+                background-color: transparent !important;
+                color: #d9c08c !important;
+                border: 1px solid rgba(212,180,131,.35) !important;
                 }
 
             button:hover{
-                transform :scale(1.05)}
+                transform :translateY(-1px)}
+
+            [data-testid="stMetric"] { background: #1c2428; border: 1px solid rgba(212,180,131,.18); border-radius: 14px; padding: 1rem; }
+            [data-testid="stMetricLabel"] { font-family: 'Outfit', sans-serif !important; color: #aeb9bc !important; }
+            [data-testid="stMetricValue"] { font-family: 'Outfit', sans-serif !important; color: #f0dbab !important; }
+            [data-testid="stDataFrame"] { border: 1px solid rgba(212,180,131,.18); border-radius: 12px; overflow: hidden; }
+            .stTextInput input, .stSelectbox div[data-baseweb="select"] > div { border-radius: 10px !important; }
         </style>  
 
                 """

@@ -6,8 +6,8 @@ import io
 
 @st.dialog("Share Class Link")
 def share_subject_dialog(subject_name, subject_code):
-    app_domain = "SMARTCLASS AI-main.streamlit.app"
-    join_url = f"{app_domain}/?join-code={subject_code}"
+    app_domain = "smartclass-ai-main.streamlit.app"
+    join_url = f"https://{app_domain}/?join-code={subject_code}"
 
     st.header("Scan to Join")
 
@@ -28,5 +28,3 @@ def share_subject_dialog(subject_name, subject_code):
     with col2:
         st.markdown('### Scan to Join')
         st.image(out.getvalue(), caption='QRCODE for class joining')
-
-        

@@ -45,6 +45,14 @@ def student_dashboard():
         subjects = get_student_subjects(student_id)
         logs = get_student_attendance(student_id)
 
+    attended = sum(1 for log in logs if log.get('is_present'))
+    attendance_rate = round((attended / len(logs) * 100) if logs else 0)
+    metric_1, metric_2, metric_3 = st.columns(3)
+    metric_1.metric("Enrolled subjects", len(subjects))
+    metric_2.metric("Classes attended", attended)
+    metric_3.metric("Attendance rate", f"{attendance_rate}%")
+    st.space("small")
+
     stats_map = {}
 
     for log in logs:
@@ -58,6 +66,11 @@ def student_dashboard():
         if log.get('is_present'):
             stats_map[sid]['attended'] += 1
 
+
+    if not subjects:
+        st.info("You are not enrolled in a subject yet. Select **Enroll in Subject** to get started.")
+        footer_dashboard()
+        return
 
     cols = st.columns(2)
     for i, sub_node in enumerate(subjects):

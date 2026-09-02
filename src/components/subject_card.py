@@ -1,9 +1,9 @@
 import streamlit as st
 def subject_card(name, code, section, stats=None, footer_callback=None):
     html = f"""
-        <div style="background:#1C2428; border-left: 8px solid #C9A464; padding:25px; border-radius: 20px; border: 1px solid rgba(201,164,100,0.25); margin-bottom:20px;">
-        <h3 style="margin:0; color: #F2EDE4; font-size: 1.5rem ">{name}</h3>
-        <p style="color:#B7B2A8; margin:10px 0;">Code : <span style="background:#3A2F1E; color:#D4B483; padding:2px 8px; border-radius:5px;">{code} </span> | Section : {section}</p>
+        <div style="background:linear-gradient(135deg,#202b2f,#172023); border-left:4px solid #C9A464; padding:22px; border-radius:16px; border:1px solid rgba(201,164,100,.22); margin-bottom:10px; box-shadow:0 12px 30px rgba(0,0,0,.12);">
+        <h3 style="margin:0; color:#F2EDE4; font-size:1.3rem; font-family:Outfit,sans-serif">{name}</h3>
+        <p style="color:#B7B2A8; margin:9px 0 14px; font-family:Outfit,sans-serif">Code <span style="background:#3A2F1E; color:#D4B483; padding:3px 8px; border-radius:6px;">{code}</span> &nbsp;·&nbsp; Section {section}</p>
         
         """
     

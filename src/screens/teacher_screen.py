@@ -53,6 +53,15 @@ def teacher_dashboard():
 
     st.space()
 
+    subjects = get_teacher_subjects(teacher_data['teacher_id'])
+    total_students = sum(subject['total_students'] for subject in subjects)
+    total_sessions = sum(subject['total_classes'] for subject in subjects)
+    metric_1, metric_2, metric_3 = st.columns(3)
+    metric_1.metric("Active subjects", len(subjects))
+    metric_2.metric("Student enrollments", total_students)
+    metric_3.metric("Attendance sessions", total_sessions)
+    st.space("small")
+
     if "current_teacher_tab" not in st.session_state:
         st.session_state.current_teacher_tab = 'take_attendance'
     tab1, tab2, tab3 = st.columns(3)
@@ -219,18 +228,18 @@ def teacher_tab_manage_subjects():
                 ("🫂", "Students", sub['total_students']),
                 ("🕰️", "Classes", sub['total_classes']),
             ]
-        def share_btn():
-            if st.button(f"Share Code: {sub['name']}", key=f"share_{sub['subject_code']}", icon=":material/share:"):
-                share_subject_dialog(sub['name'], sub['subject_code'])
-            st.space()
+            def share_btn(subject=sub):
+                if st.button(f"Share code: {subject['name']}", key=f"share_{subject['subject_code']}", icon=":material/share:"):
+                    share_subject_dialog(subject['name'], subject['subject_code'])
+                st.space("small")
 
-        subject_card(
-            name = sub['name'],
-            code = sub['subject_code'],
-            section = sub['section'],
-            stats=stats,
-            footer_callback=share_btn
-        )
+            subject_card(
+                name = sub['name'],
+                code = sub['subject_code'],
+                section = sub['section'],
+                stats=stats,
+                footer_callback=share_btn
+            )
     else:
         st.info("NO SUBJECTS FOUND. CREATE ONE ABOVE")
 
